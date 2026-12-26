@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+
+  :root, .dark {
+    --background: 260 40% 6%;
+    --foreground: 270 20% 98%;
+    --card: 260 35% 9%;
+    --muted: 260 25% 14%;
+    --muted-foreground: 270 15% 65%;
+    --border: 260 25% 18%;
+    --primary: 270 85% 65%;
+    --accent: 280 70% 55%;
+  }
+
+  .light {
+    --background: 270 30% 98%;
+    --foreground: 260 40% 10%;
+    --card: 0 0% 100%;
+    --muted: 270 20% 96%;
+    --muted-foreground: 260 10% 45%;
+    --border: 270 20% 90%;
+    --primary: 270 75% 55%;
+    --accent: 280 65% 50%;
+  }
+
+  body {
+    background: linear-gradient(160deg, hsl(260 40% 6%) 0%, hsl(280 45% 10%) 50%, hsl(260 40% 8%) 100%);
+    color: hsl(var(--foreground));
+  }
+
+  .light body, body.light {
+    background: linear-gradient(160deg, hsl(270 30% 98%) 0%, hsl(280 40% 96%) 100%);
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply rounded-2xl border border-white/10 bg-white/5 shadow-xl shadow-purple-950/20 backdrop-blur-xl;
+  }
+  .light .glass {
+    @apply border-purple-200/60 bg-white/80 shadow-purple-200/30;
+  }
+  .gradient-text {
+    @apply bg-gradient-to-r from-violet-400 via-purple-400 to-fuchsia-400 bg-clip-text text-transparent;
+  }
+  .gradient-btn {
+    @apply bg-gradient-to-r from-violet-600 to-purple-600 text-white shadow-lg shadow-purple-600/30 hover:from-violet-500 hover:to-purple-500;
+  }
+
+  select,
+  select option {
+    color: hsl(var(--foreground));
+    background-color: hsl(var(--card));
+  }
+}
